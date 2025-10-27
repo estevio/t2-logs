@@ -1,6 +1,10 @@
 #ifndef ESTRUCTURAS_HPP
 #define ESTRUCTURAS_HPP
 
+#include <string>
+
+using namespace std;
+
 /**
  * @brief Estructura que representa un nodo
  *
@@ -19,7 +23,7 @@ struct Nodo
     Nodo *parent;
     Nodo *next[27];
     int priority;
-    char **str;
+    string str;
     Nodo *best_terminal;
     int best_priority;
 };
@@ -69,7 +73,7 @@ class Trie
      *
      * @param word es la pababra a agregar
      */
-    void insert(char *word);
+    void insert(string word);
 
     /**
      * @brief desciende por el hijo asociado al caracter c de un nodo

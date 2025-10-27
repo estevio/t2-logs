@@ -5,6 +5,7 @@
 - completar makefile
 - crear overleaf
 - insert
+  - hacer la parte de realmente insertar
 - descend
 - autocomplete
 - update_priority
@@ -25,3 +26,4 @@
 
 - definición de estructuras y firmas de funciones (magda)
 - estructura de los archivos (magda)
+- avance en insert (magda)
