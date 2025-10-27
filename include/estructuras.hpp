@@ -1,0 +1,76 @@
+#ifndef ESTRUCTURAS_HPP
+#define ESTRUCTURAS_HPP
+
+/**
+ * @brief Estructura que representa un nodo
+ *
+ * cada nodo contiene:
+ * - parent: un puntero al nodo padre
+ * - next[27]: un arreglo de tamaño del alfabeto a utilizar de punteros a nodos hijos
+ * - priority: la prioridad del nodo en cantidad de accesos (más es mejor)
+ *      si el trie es de tipo reciente, es el numero del último acceso al nodo
+ *      si el trie es de tipo frecuencia, es la cantidad de veces que se ha accedido al nodo
+ * - str: un puntero a la palabra en caso de que el nodo sea terminal, sino NULL
+ * - best_terminal: un puntero al nodo con la mejor prioridad del subárbol
+ * - best_priority: la prioridad del nodo best_terminal
+ */
+struct Nodo
+{
+    Nodo *parent;
+    Nodo *next[27];
+    int priority;
+    char **str;
+    Nodo *best_terminal;
+    int best_priority;
+};
+
+/**
+ * @brief Estructura que representa un Trie
+ *
+ * un Trie contiene:
+ * - raiz: el nodo raiz
+ * - tipo_reciente: el tipo de trie
+ *      true si la prioridad se basa en el acceso más reciente
+ *      false si la prioridad se basa en la frecuencia de accesos
+ * - accesos: cantidad de accesos al trie
+ * - nodos: cantidad de nodos en el trie
+ */
+class Trie
+{
+    Nodo raiz;
+    bool tipo_reciente; // no tengo claro si esto es necesario
+    int accesos;
+    int nodos;
+
+    /**
+     * @brief inserta una palabra en el trie, agregando nodos cuando necesario
+     *
+     * @param word es la pababra a agregar
+     */
+    void insert(char *word);
+
+    /**
+     * @brief desciende por el hijo asociado al caracter c de un nodo
+     *
+     * @param nodo es el nodo donde buscar su hijo
+     * @param c es el caracter por el que debemos bajar
+     */
+    Nodo *descend(Nodo nodo, char c);
+
+    /**
+     * @brief retorna un puntero al mejor autocompletado según el subárbol de un nodo
+     *
+     * @param nodo el nodo cuyo subárbol contiene el autocompletado
+     * @return un puntero al mejor nodo terminal
+     */
+    Nodo *autocomplete(Nodo nodo);
+
+    /**
+     * @brief actualiza la prioridad de un nodo y sus padres
+     *
+     * @param nodo el nodo cuya prioridad debemos actualizar
+     */
+    void update_priority(Nodo nodo);
+};
+
+#endif
