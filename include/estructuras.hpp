@@ -43,6 +43,28 @@ class Trie
     int nodos;
 
     /**
+     * @brief constructor para la estructura
+     *
+     * @param reciente es un booleano, debe ser True si la prioridad del Trie es por
+     * acceso reciente y False si es por acceso frecuente
+     */
+    Trie(bool reciente)
+    {
+        Nodo nodo;
+        nodo.parent = nullptr;
+        for (int i = 0; i < 27; i++)
+        {
+            nodo.next[i] = nullptr;
+        }
+        nodo.best_terminal = nullptr;
+        nodo.best_priority = 0;
+        raiz = nodo;
+        tipo_reciente = reciente;
+        accesos = 0;
+        nodos = 1;
+    }
+
+    /**
      * @brief inserta una palabra en el trie, agregando nodos cuando necesario
      *
      * @param word es la pababra a agregar

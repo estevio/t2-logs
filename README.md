@@ -2,6 +2,7 @@
 
 ## TODO
 
+- completar makefile
 - crear overleaf
 - insert
 - descend
@@ -18,8 +19,9 @@
 
 ### clase Trie
 
-- quizás sería bueno que Trie sea una clase abstracta y crear clases concretas que extriendan de Trie para diferenciar los Trie tipo frecuencia y los Trie tipo reciente
+- quizás sería bueno que Trie sea una clase abstracta y crear clases concretas que extiendan de Trie para diferenciar los Trie tipo frecuencia y los Trie tipo reciente
 
 ## Progreso:
 
 - definición de estructuras y firmas de funciones (magda)
+- estructura de los archivos (magda)
