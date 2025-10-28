@@ -106,6 +106,23 @@ public:
 
     // funciones para tests
     void tdescend();
+    void tinsert();
 };
+
+/**
+ * @brief compara 2 nodos
+ *
+ * @param nodo1 un nodo a comparar
+ * @param nodo2 el otro nodo a comparar
+ * @return true si son iguales, false si son distintos
+ */
+bool nodoEquals(Nodo nodo1, Nodo nodo2);
+
+/**
+ * @brief inicializa un nodo
+ *
+ * @return un nodo inicializado
+ */
+Nodo newNodo();
 
 #endif
