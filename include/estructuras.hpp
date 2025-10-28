@@ -123,6 +123,6 @@ bool nodoEquals(Nodo nodo1, Nodo nodo2);
  *
  * @return un nodo inicializado
  */
-Nodo newNodo();
+Nodo newNode();
 
 #endif

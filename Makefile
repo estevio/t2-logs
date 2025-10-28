@@ -9,7 +9,7 @@ TEST_DIR = tests
 # Targets principales
 all: main
 
-main: $(SRC_DIR)/main.cpp $(TEST_DIR)/tdescend.cpp $(SRC_DIR)/descend.cpp
+main: $(SRC_DIR)/main.cpp $(TEST_DIR)/tinsert.cpp $(SRC_DIR)/insert.cpp $(SRC_DIR)/misc.cpp $(SRC_DIR)/descend.cpp
 	$(CXX) $(CXXFLAGS) -I$(INCLUDE_DIR) $^ -o $@
 
 clean:

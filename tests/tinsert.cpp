@@ -5,19 +5,24 @@ using namespace std;
 
 void Trie::tinsert()
 {
+    cout << "insert test!!\n";
     // "Trie" para comparar
-    Nodo compare = newNodo();
-    bool tipo_compare = tipo_reciente;
+    Nodo compare = newNode();
+    // bool tipo_compare = tipo_reciente;
     int nodos_compare = 1;
 
     // insertar la primera palabra: bad
+    cout << "before insert\n";
     insert("bad");
-    Nodo bad = newNodo();
+    cout << "past insert\n";
+    Nodo bad = newNode();
     bad.str = "bad$";
     bad.parent = &compare;
     compare.next[1] = &bad;
     bool pass = nodoEquals(raiz, compare);
     if (!nodoEquals(*raiz.next[1], bad))
+        pass = false;
+    if (nodos != nodos_compare)
         pass = false;
     if (pass)
         cout << "insert bad succesful\n";
@@ -26,7 +31,7 @@ void Trie::tinsert()
 
     // insertar la segunda palabra: art
     insert("art");
-    Nodo art = newNodo();
+    Nodo art = newNode();
     art.parent = &compare;
     art.str = "art$";
     compare.next[0] = &art;
@@ -41,14 +46,14 @@ void Trie::tinsert()
         cout << "insert art failed\n";
 
     // insertar la tercera palabra: bag
-    Nodo b = newNodo();
+    Nodo b = newNode();
     b.parent = &compare;
     compare.next[1] = &b;
-    Nodo ba = newNodo();
+    Nodo ba = newNode();
     ba.parent = &b;
     b.next[0] = &ba;
     ba.next[3] = &bad;
-    Nodo bag = newNodo();
+    Nodo bag = newNode();
     bag.parent = &ba;
     bag.str = "bag$";
     ba.next[6] = &bag;
@@ -67,6 +72,7 @@ void Trie::tinsert()
         cout << "insert art failed\n";
     // insertar la cuarta palabra: best
     // insertar la quinta palabra: baggy
+    cout << "insert test fin\n";
 }
 
 /**

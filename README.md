@@ -5,7 +5,7 @@
 - completar makefile
 - crear overleaf
 - insert
-  - hacer la parte de realmente insertar
+  - arreglar lógica de la inserción (padre no es siempre el padre donde debemos insertar?)
   - terminar tests
 - autocomplete
 - update_priority

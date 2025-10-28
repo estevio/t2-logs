@@ -5,6 +5,7 @@ using namespace std;
 
 bool nodoEquals(Nodo nodo1, Nodo nodo2)
 {
+    /*
     if (!nodoEquals(*nodo1.parent, *nodo2.parent))
         return false;
     for (int i = 0; i < 27; i++)
@@ -12,6 +13,7 @@ bool nodoEquals(Nodo nodo1, Nodo nodo2)
         if (!nodoEquals(*nodo1.next[i], *nodo2.next[i]))
             return false;
     }
+    */
     if (nodo1.priority != nodo2.priority)
         return false;
     if (nodo1.str != nodo2.str)
@@ -35,6 +37,7 @@ Nodo newNode()
     nodo.str = "";
     nodo.best_terminal = nullptr;
     nodo.best_priority = 0;
+    return nodo;
 }
 
 /*

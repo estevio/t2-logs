@@ -3,6 +3,7 @@
 int main()
 {
     Trie trie;
-    trie.tdescend();
+    // trie.tdescend();
+    trie.tinsert();
     return 0;
 }
