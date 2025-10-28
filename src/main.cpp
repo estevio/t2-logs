@@ -1,6 +1,8 @@
 #include "estructuras.hpp"
 
-int main(int argc, char **argv)
+int main()
 {
+    Trie trie;
+    trie.tdescend();
     return 0;
 }

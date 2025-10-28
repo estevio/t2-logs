@@ -46,13 +46,14 @@ class Trie
     int accesos;
     int nodos;
 
+public:
     /**
      * @brief constructor para la estructura
      *
      * @param reciente es un booleano, debe ser True si la prioridad del Trie es por
      * acceso reciente y False si es por acceso frecuente
      */
-    Trie(bool reciente)
+    Trie()
     {
         Nodo nodo;
         nodo.parent = nullptr;
@@ -63,9 +64,14 @@ class Trie
         nodo.best_terminal = nullptr;
         nodo.best_priority = 0;
         raiz = nodo;
-        tipo_reciente = reciente;
+        tipo_reciente = true;
         accesos = 0;
         nodos = 1;
+    }
+
+    void setTipo(bool tipo)
+    {
+        tipo_reciente = tipo;
     }
 
     /**
@@ -97,6 +103,9 @@ class Trie
      * @param nodo el nodo cuya prioridad debemos actualizar
      */
     void update_priority(Nodo nodo);
+
+    // funciones para tests
+    void tdescend();
 };
 
 #endif

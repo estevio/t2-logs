@@ -4,8 +4,15 @@ CXXFLAGS = -std=c++17 -Wall -Wextra -O2
 # Directorios
 SRC_DIR = src
 INCLUDE_DIR = include
+TEST_DIR = tests
 
 # Targets principales
 all: main
 
-# agregar cositas x compilar
+main: $(SRC_DIR)/main.cpp $(TEST_DIR)/tdescend.cpp $(SRC_DIR)/descend.cpp
+	$(CXX) $(CXXFLAGS) -I$(INCLUDE_DIR) $^ -o $@
+
+clean:
+	rm -f main
+
+.PHONY: all clean

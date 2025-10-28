@@ -13,6 +13,10 @@
 
 ## A considerar:
 
+### Makefile
+
+Para poder compilar los tests vamos a tener que ir cambiando manualmente el makefile po ahora
+
 ### estructura del proyecto
 
 - creo que sería bueno hacer un archivo por función especificada en el enunciado y uno común para funciones auxiliares que sirvan para más de una función "principal"
