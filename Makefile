@@ -1,5 +1,6 @@
 CXX = g++
-CXXFLAGS = -std=c++17 -Wall -Wextra -O2
+CXXFLAGS = -std=c++17 -Wall -Wextra -O0
+#agregar -O2
 
 # Directorios
 SRC_DIR = src
@@ -10,7 +11,7 @@ TEST_DIR = tests
 all: main
 
 main: $(SRC_DIR)/main.cpp $(TEST_DIR)/tinsert.cpp $(SRC_DIR)/insert.cpp $(SRC_DIR)/misc.cpp $(SRC_DIR)/descend.cpp
-	$(CXX) $(CXXFLAGS) -I$(INCLUDE_DIR) $^ -o $@
+	$(CXX) $(CXXFLAGS) -I$(INCLUDE_DIR) $^ -o $@ -g
 
 clean:
 	rm -f main

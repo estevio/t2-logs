@@ -5,6 +5,7 @@ using namespace std;
 
 int main()
 {
+
     Trie trie;
     // trie.tdescend();
     trie.tinsert();

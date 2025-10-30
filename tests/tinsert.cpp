@@ -5,9 +5,33 @@ using namespace std;
 
 void Trie::tinsert()
 {
+    Nodo *nodo1 = newNode();
+    Nodo *nodo2 = newNode();
+    Nodo *hijo1 = newNode();
+    Nodo *hijo2 = newNode();
+    Nodo *terminal1 = newNode();
+    Nodo *terminal2 = newNode();
+    string s = "hola$";
+    string t = "hola$";
+    nodo1->next[2] = hijo1;
+    nodo2->next[2] = hijo2;
+    hijo1->parent = nodo1;
+    hijo2->parent = nodo2;
+    nodo1->best_terminal = terminal1;
+    nodo2->best_terminal = terminal2;
+    hijo1->next[4] = terminal1;
+    hijo2->next[4] = terminal2;
+    terminal1->parent = hijo1;
+    terminal2->parent = hijo2;
+    terminal1->str = &s;
+    terminal2->str = &t;
+    hijo1->best_terminal = terminal1;
+    hijo2->best_terminal = terminal2;
+
+    cout << nodoEquals(nodo1, nodo2) << endl;
     cout << "insert test!!\n";
     // "Trie" para comparar
-    Nodo compare = newNode();
+    Nodo *compare = newNode();
     // bool tipo_compare = tipo_reciente;
     int nodos_compare = 1;
 
@@ -15,17 +39,17 @@ void Trie::tinsert()
     cout << "\ninsert bad$\n\n";
     insert("bad");
     string sbad = "bad$";
-    Nodo bad = newNode();
-    bad.str = &sbad;
-    bad.parent = &compare;
-    compare.next[1] = &bad;
-    compare.best_terminal = &bad;
+    Nodo *bad = newNode();
+    bad->str = &sbad;
+    bad->parent = compare;
+    compare->next[1] = bad;
+    compare->best_terminal = bad;
     nodos_compare++;
-    bool pass = nodoEquals(&raiz, &compare);
-    // Nodo *nodocmp = raiz.next[1];
-    Nodo *nodocmp = raiz.best_terminal;
-    cout << "pri.cmp: " << nodocmp->priority << "\npri.bad: " << bad.priority << endl;
-    if (!nodoEquals(nodocmp, &bad))
+    bool pass = nodoEquals(raiz, compare);
+    // Nodo *nodocmp = raiz->next[1];
+    Nodo *nodocmp = raiz->best_terminal;
+    cout << "pri->cmp: " << nodocmp->priority << "\npri->bad: " << bad->priority << endl;
+    if (!nodoEquals(nodocmp, bad))
     {
         cout << "nodocmp != bad\n";
         pass = false;
@@ -45,18 +69,17 @@ void Trie::tinsert()
         cout << "insert bad failed\n";
 
     // insertar la segunda palabra: art
-    /*
     cout << "\ninsert art$\n\n";
     insert("art");
-    Nodo art = newNode();
-    art.parent = &compare;
+    Nodo *art = newNode();
+    art->parent = compare;
     string sart = "art$";
-    art.str = &sart;
-    compare.next[0] = &art;
+    art->str = &sart;
+    compare->next[0] = art;
     pass = nodoEquals(raiz, compare);
-    if (!nodoEquals(*raiz.next[1], bad))
+    if (!nodoEquals(raiz->next[1], bad))
         pass = false;
-    if (!nodoEquals(*raiz.next[0], art))
+    if (!nodoEquals(raiz->next[0], art))
         pass = false;
     if (pass)
         cout << "insert art succesful\n";
@@ -65,25 +88,26 @@ void Trie::tinsert()
 
     // insertar la tercera palabra: bag
     cout << "\ninsert bag$\n\n";
-    Nodo b = newNode();
-    b.parent = &compare;
-    compare.next[1] = &b;
-    Nodo ba = newNode();
-    ba.parent = &b;
-    b.next[0] = &ba;
-    ba.next[3] = &bad;
-    Nodo bag = newNode();
-    bag.parent = &ba;
+    insert("bag");
+    Nodo *b = newNode();
+    b->parent = compare;
+    compare->next[1] = b;
+    Nodo *ba = newNode();
+    ba->parent = b;
+    b->next[0] = ba;
+    ba->next[3] = bad;
+    Nodo *bag = newNode();
+    bag->parent = ba;
     string sbag = "bag$";
-    bag.str = &sbag;
-    ba.next[6] = &bag;
-    Nodo term = *raiz.next[1];
-    term = *term.next[0];
-    term = *term.next[3];
+    bag->str = &sbag;
+    ba->next[6] = bag;
+    Nodo *term = raiz->next[1];
+    term = term->next[0];
+    term = term->next[3];
     if (!nodoEquals(term, bad))
         pass = false;
-    term = *term.parent;
-    term = *term.next[6];
+    term = term->parent;
+    term = term->next[6];
     if (!nodoEquals(term, bag))
         pass = false;
     if (pass)
@@ -92,7 +116,7 @@ void Trie::tinsert()
         cout << "insert bag failed\n";
     // insertar la cuarta palabra: best
     // insertar la quinta palabra: baggy
-    */
+
     cout << "insert test fin\n";
 }
 

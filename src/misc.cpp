@@ -4,54 +4,52 @@
 
 using namespace std;
 
-bool nodoEquals(Nodo *pnodo1, Nodo *pnodo2)
+bool nodoEquals(Nodo *nodo1, Nodo *nodo2)
 {
     /*
     if (!nodoEquals(*nodo1.parent, *nodo2.parent))
         return false;
     for (int i = 0; i < 27; i++)
     {
-        if (!nodoEquals(*nodo1.next[i], *nodo2.next[i]))
+        if (!nodoEquals(*nodo1.next[i], *nodo2->next[i]))
             return false;
     }
     */
-    Nodo nodo1 = *pnodo1;
-    Nodo nodo2 = *pnodo2;
     cout << "inside nodoEquals\n";
-    if (nodo1.priority != nodo2.priority)
+    if (nodo1->priority != nodo2->priority)
     {
-        cout << "!= priority\n1: " << nodo1.priority << "\n2: " << nodo2.priority << endl;
+        cout << "!= priority\n1: " << nodo1->priority << "\n2: " << nodo2->priority << endl;
         return false;
     }
     cout << "== priority\n";
-    if (nodo1.str != nullptr && nodo2.str != nullptr)
+    if (nodo1->str != nullptr && nodo2->str != nullptr)
     {
-        string str1 = *nodo1.str;
-        string str2 = *nodo2.str;
+        string str1 = *nodo1->str;
+        string str2 = *nodo2->str;
         if (str1 != str2)
         {
-            cout << "!= str\n";
+            cout << "!= str\nstr1: " << *nodo1->str << "\nstr2: " << *nodo2->str << endl;
             return false;
         }
     }
-    else if ((nodo1.str == nullptr) ^ (nodo2.str == nullptr))
+    else if ((nodo1->str == nullptr) ^ (nodo2->str == nullptr))
     {
         cout << "!= str\n";
         return false;
     }
     cout << "== str\n";
     bool best_ter;
-    if ((nodo1.best_terminal == nullptr) ^ (nodo2.best_terminal == nullptr))
+    if ((nodo1->best_terminal == nullptr) ^ (nodo2->best_terminal == nullptr))
     {
         cout << "!= best_terminal: only one nullptr\n";
         return false;
     }
-    else if ((nodo1.best_terminal == nullptr && nodo2.best_terminal == nullptr))
+    else if ((nodo1->best_terminal == nullptr && nodo2->best_terminal == nullptr))
         best_ter = true;
     else
     {
-        best_ter = nodoEquals(nodo1.best_terminal, nodo2.best_terminal);
-        // cout << "ter1.priority: " << ter1.priority << "\nter2.priority: " << ter2.priority << endl;
+        best_ter = nodoEquals(nodo1->best_terminal, nodo2->best_terminal);
+        // cout << "ter1->priority: " << ter1->priority << "\nter2->priority: " << ter2->priority << endl;
     }
     if (!best_ter)
     {
@@ -59,7 +57,7 @@ bool nodoEquals(Nodo *pnodo1, Nodo *pnodo2)
         return false;
     }
     cout << "== best_terminal\n";
-    if (nodo1.best_priority != nodo2.best_priority)
+    if (nodo1->best_priority != nodo2->best_priority)
     {
         cout << "!= best_priority\n";
         return false;

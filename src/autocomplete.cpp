@@ -2,5 +2,5 @@
 
 Nodo *Trie::autocomplete(Nodo nodo)
 {
-    // pseudocodigo
+    return nodo.best_terminal;
 }

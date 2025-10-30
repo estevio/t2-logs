@@ -33,18 +33,18 @@ struct Nodo
  *
  * @return un nodo inicializado
  */
-inline Nodo newNode()
+inline Nodo *newNode()
 {
-    Nodo nodo;
-    nodo.parent = nullptr;
+    Nodo *nodo = new Nodo;
+    nodo->parent = nullptr;
     for (int i = 0; i < 27; i++)
     {
-        nodo.next[i] = nullptr;
+        nodo->next[i] = nullptr;
     }
-    nodo.priority = 0;
-    nodo.str = nullptr;
-    nodo.best_terminal = nullptr;
-    nodo.best_priority = 0;
+    nodo->priority = 0;
+    nodo->str = nullptr;
+    nodo->best_terminal = nullptr;
+    nodo->best_priority = 0;
     return nodo;
 }
 
@@ -61,7 +61,7 @@ inline Nodo newNode()
  */
 class Trie
 {
-    Nodo raiz;
+    Nodo *raiz;
     bool tipo_reciente; // no tengo claro si esto es necesario
     int accesos;
     int nodos;
@@ -99,7 +99,7 @@ public:
      * @param nodo es el nodo donde buscar su hijo
      * @param c es el caracter por el que debemos bajar
      */
-    Nodo *descend(Nodo nodo, char c);
+    Nodo *descend(Nodo *nodo, char c);
 
     /**
      * @brief retorna un puntero al mejor autocompletado según el subárbol de un nodo
@@ -114,7 +114,7 @@ public:
      *
      * @param nodo el nodo cuya prioridad debemos actualizar
      */
-    void update_priority(Nodo nodo);
+    void update_priority(Nodo *nodo);
 
     // funciones para tests
     void tdescend();
@@ -128,6 +128,6 @@ public:
  * @param nodo2 el otro nodo a comparar
  * @return true si son iguales, false si son distintos
  */
-bool nodoEquals(Nodo *pnodo1, Nodo *pnodo2);
+bool nodoEquals(Nodo *nodo1, Nodo *nodo2);
 
 #endif

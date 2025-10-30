@@ -4,11 +4,13 @@
 
 - completar makefile
 - crear overleaf
+  - hacer intro, etc
 - insert
-  - arreglar lógica de la inserción (padre no es siempre el padre donde debemos insertar?)
-  - terminar tests
+  - agregar ultimos tests
 - autocomplete
+  - testear (después de hacer update_priority)
 - update_priority
+  - testear junto con insert
 - experimentación
 
 ## A considerar:
