@@ -1,9 +1,10 @@
 #include "estructuras.hpp"
 #include <vector>
+#include <iostream>
 
 using namespace std;
 
-bool nodoEquals(Nodo nodo1, Nodo nodo2)
+bool nodoEquals(Nodo *pnodo1, Nodo *pnodo2)
 {
     /*
     if (!nodoEquals(*nodo1.parent, *nodo2.parent))
@@ -14,30 +15,57 @@ bool nodoEquals(Nodo nodo1, Nodo nodo2)
             return false;
     }
     */
+    Nodo nodo1 = *pnodo1;
+    Nodo nodo2 = *pnodo2;
+    cout << "inside nodoEquals\n";
     if (nodo1.priority != nodo2.priority)
-        return false;
-    if (nodo1.str != nodo2.str)
-        return false;
-    if (nodo1.best_terminal != nodo2.best_terminal)
-        return false;
-    if (nodo1.best_priority != nodo2.best_priority)
-        return false;
-    return true;
-}
-
-Nodo newNode()
-{
-    Nodo nodo;
-    nodo.parent = nullptr;
-    for (int i = 0; i < 27; i++)
     {
-        nodo.next[i] = nullptr;
+        cout << "!= priority\n1: " << nodo1.priority << "\n2: " << nodo2.priority << endl;
+        return false;
     }
-    nodo.priority = 0;
-    nodo.str = "";
-    nodo.best_terminal = nullptr;
-    nodo.best_priority = 0;
-    return nodo;
+    cout << "== priority\n";
+    if (nodo1.str != nullptr && nodo2.str != nullptr)
+    {
+        string str1 = *nodo1.str;
+        string str2 = *nodo2.str;
+        if (str1 != str2)
+        {
+            cout << "!= str\n";
+            return false;
+        }
+    }
+    else if ((nodo1.str == nullptr) ^ (nodo2.str == nullptr))
+    {
+        cout << "!= str\n";
+        return false;
+    }
+    cout << "== str\n";
+    bool best_ter;
+    if ((nodo1.best_terminal == nullptr) ^ (nodo2.best_terminal == nullptr))
+    {
+        cout << "!= best_terminal: only one nullptr\n";
+        return false;
+    }
+    else if ((nodo1.best_terminal == nullptr && nodo2.best_terminal == nullptr))
+        best_ter = true;
+    else
+    {
+        best_ter = nodoEquals(nodo1.best_terminal, nodo2.best_terminal);
+        // cout << "ter1.priority: " << ter1.priority << "\nter2.priority: " << ter2.priority << endl;
+    }
+    if (!best_ter)
+    {
+        cout << "!= best_terminal\n";
+        return false;
+    }
+    cout << "== best_terminal\n";
+    if (nodo1.best_priority != nodo2.best_priority)
+    {
+        cout << "!= best_priority\n";
+        return false;
+    }
+    cout << "== best_priority\n";
+    return true;
 }
 
 /*

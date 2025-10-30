@@ -14,6 +14,7 @@ using namespace std;
  */
 void Trie::insert(string word)
 {
+    cout << "nodos: " << nodos << endl;
     // pasar word a minusculas para no tener que buscar en min/mayus
     transform(word.begin(), word.end(), word.begin(), ::tolower);
     // agregar el caracter $
@@ -37,15 +38,16 @@ void Trie::insert(string word)
         return;
     // si no se ha procesado la palabra entera, procedemos a insertar
     // caso 1: debemos "abrir el camino" (difícil)
-    if (padre->str != "")
+    if (padre->str != nullptr)
     {
         // abrir el camino
         Nodo *hojaS = sgte;
-        string wordS = hojaS->str;
+        string wordS = *hojaS->str;
         // las 2 palabras nunca coinciden completamente, porque word no ha sido insertada
         while (wordS[profundidad] == word[profundidad])
         {
             // insertar un nuevo nodo actualizando parent, next, best_terminal, best_priority
+            cout << "dentro de insertarI\n";
             Nodo insertarI = newNode();
             insertarI.parent = padre;
             padre->next[word[profundidad] - 'a'] = &insertarI;
@@ -55,6 +57,7 @@ void Trie::insert(string word)
             padre = &insertarI;
             // avanzar al sgte caracter
             profundidad++;
+            nodos++;
         }
         // insertamos la hoja S y pasamos al caso 2
         // el nuevo padre de hojaS es padre
@@ -65,12 +68,12 @@ void Trie::insert(string word)
         else
             padre->next[word[profundidad] - 'a'] = hojaS;
     }
-    cout << "here!\n";
     // caso 2: simplemente agregamos la hoja (fácil)
     // creamos un nuevo nodo
     Nodo insertar = newNode();
     insertar.parent = padre; // el padre del nuevo nodo es padre
-    insertar.str = word;     // el nuevo nodo contiene el str word
+    string wordcp = word;
+    insertar.str = &wordcp; // el nuevo nodo contiene el str word
     // colocamos el puntero a insertar en el arreglo next del padre
     if (word[profundidad] == '$')
         padre->next[26] = &insertar;
@@ -78,6 +81,7 @@ void Trie::insert(string word)
         padre->next[word[profundidad] - 'a'] = &insertar;
     if (padre->best_terminal == nullptr)  // si el nodo no tenía hijos terminales
         padre->best_terminal = &insertar; // agregamos este nuevo nodo como terminal
-                                          // quizas esto se podría hacer con la cantidad de nodos (if nodos == 1)
-    cout << "here!\n";
+    // quizas esto ^^ se podría hacer con la cantidad de nodos (if nodos == 1)
+    nodos++;
+    cout << "nodos: " << nodos << endl;
 }

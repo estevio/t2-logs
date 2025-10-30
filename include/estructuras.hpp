@@ -23,10 +23,30 @@ struct Nodo
     Nodo *parent;
     Nodo *next[27];
     int priority;
-    string str;
+    string *str;
     Nodo *best_terminal;
     int best_priority;
 };
+
+/**
+ * @brief inicializa un nodo
+ *
+ * @return un nodo inicializado
+ */
+inline Nodo newNode()
+{
+    Nodo nodo;
+    nodo.parent = nullptr;
+    for (int i = 0; i < 27; i++)
+    {
+        nodo.next[i] = nullptr;
+    }
+    nodo.priority = 0;
+    nodo.str = nullptr;
+    nodo.best_terminal = nullptr;
+    nodo.best_priority = 0;
+    return nodo;
+}
 
 /**
  * @brief Estructura que representa un Trie
@@ -55,15 +75,7 @@ public:
      */
     Trie()
     {
-        Nodo nodo;
-        nodo.parent = nullptr;
-        for (int i = 0; i < 27; i++)
-        {
-            nodo.next[i] = nullptr;
-        }
-        nodo.best_terminal = nullptr;
-        nodo.best_priority = 0;
-        raiz = nodo;
+        raiz = newNode();
         tipo_reciente = true;
         accesos = 0;
         nodos = 1;
@@ -116,13 +128,6 @@ public:
  * @param nodo2 el otro nodo a comparar
  * @return true si son iguales, false si son distintos
  */
-bool nodoEquals(Nodo nodo1, Nodo nodo2);
-
-/**
- * @brief inicializa un nodo
- *
- * @return un nodo inicializado
- */
-Nodo newNode();
+bool nodoEquals(Nodo *pnodo1, Nodo *pnodo2);
 
 #endif

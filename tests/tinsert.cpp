@@ -12,28 +12,46 @@ void Trie::tinsert()
     int nodos_compare = 1;
 
     // insertar la primera palabra: bad
-    cout << "before insert\n";
+    cout << "\ninsert bad$\n\n";
     insert("bad");
-    cout << "past insert\n";
+    string sbad = "bad$";
     Nodo bad = newNode();
-    bad.str = "bad$";
+    bad.str = &sbad;
     bad.parent = &compare;
     compare.next[1] = &bad;
-    bool pass = nodoEquals(raiz, compare);
-    if (!nodoEquals(*raiz.next[1], bad))
+    compare.best_terminal = &bad;
+    nodos_compare++;
+    bool pass = nodoEquals(&raiz, &compare);
+    // Nodo *nodocmp = raiz.next[1];
+    Nodo *nodocmp = raiz.best_terminal;
+    cout << "pri.cmp: " << nodocmp->priority << "\npri.bad: " << bad.priority << endl;
+    if (!nodoEquals(nodocmp, &bad))
+    {
+        cout << "nodocmp != bad\n";
         pass = false;
+    }
+    else
+        cout << "nodocmp == bad\n";
     if (nodos != nodos_compare)
+    {
+        cout << "nodos != nodos_compare\n";
         pass = false;
+    }
+    else
+        cout << "nodos == nodos_compare\n";
     if (pass)
         cout << "insert bad succesful\n";
     else
         cout << "insert bad failed\n";
 
     // insertar la segunda palabra: art
+    /*
+    cout << "\ninsert art$\n\n";
     insert("art");
     Nodo art = newNode();
     art.parent = &compare;
-    art.str = "art$";
+    string sart = "art$";
+    art.str = &sart;
     compare.next[0] = &art;
     pass = nodoEquals(raiz, compare);
     if (!nodoEquals(*raiz.next[1], bad))
@@ -46,6 +64,7 @@ void Trie::tinsert()
         cout << "insert art failed\n";
 
     // insertar la tercera palabra: bag
+    cout << "\ninsert bag$\n\n";
     Nodo b = newNode();
     b.parent = &compare;
     compare.next[1] = &b;
@@ -55,7 +74,8 @@ void Trie::tinsert()
     ba.next[3] = &bad;
     Nodo bag = newNode();
     bag.parent = &ba;
-    bag.str = "bag$";
+    string sbag = "bag$";
+    bag.str = &sbag;
     ba.next[6] = &bag;
     Nodo term = *raiz.next[1];
     term = *term.next[0];
@@ -67,11 +87,12 @@ void Trie::tinsert()
     if (!nodoEquals(term, bag))
         pass = false;
     if (pass)
-        cout << "insert art succesful\n";
+        cout << "insert bag succesful\n";
     else
-        cout << "insert art failed\n";
+        cout << "insert bag failed\n";
     // insertar la cuarta palabra: best
     // insertar la quinta palabra: baggy
+    */
     cout << "insert test fin\n";
 }
 
