@@ -6,15 +6,23 @@ using namespace std;
 
 bool nodoEquals(Nodo *nodo1, Nodo *nodo2)
 {
-    /*
-    if (!nodoEquals(*nodo1.parent, *nodo2.parent))
+    if ((nodo1->parent == nullptr) ^ (nodo2->parent == nullptr))
         return false;
-    for (int i = 0; i < 27; i++)
+    else if (nodo1->parent && nodo2->parent)
     {
-        if (!nodoEquals(*nodo1.next[i], *nodo2->next[i]))
+        if (!nodoEquals(nodo1->parent, nodo2->parent))
             return false;
     }
-    */
+    for (int i = 0; i < 27; i++)
+    {
+        if (nodo1->next[i] && nodo2->next[i])
+        {
+            if (!nodoEquals(nodo1->next[i], nodo2->next[i]))
+                return false;
+        }
+        else if ((nodo1->next[i] == nullptr) ^ (nodo2->next[i] == nullptr))
+            return false;
+    }
     cout << "inside nodoEquals\n";
     if (nodo1->priority != nodo2->priority)
     {
@@ -66,31 +74,21 @@ bool nodoEquals(Nodo *nodo1, Nodo *nodo2)
     return true;
 }
 
-/*
-bool Trie::trieCompare(Trie other)
+bool Trie::trieCompare(Nodo *other)
 {
     vector<Nodo *> stack;
-    stack.push_back(&raiz);
-    vector<Nodo *> stackTerminal;
+    stack.push_back(raiz);
     Nodo actual;
     while (stack.back())
     {
         actual = *stack.back();
         stack.pop_back();
-        bool terminal = true;
         for (int i = 0; i < 27; i++)
         {
             if (actual.next[i])
             {
                 stack.push_back(actual.next[i]);
-                terminal = false;
             }
         }
-        if (terminal)
-            stackTerminal.push_back(&actual);
-    }
-    while(stackTerminal.back()) {
-        //
     }
 }
-*/

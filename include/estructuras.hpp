@@ -66,6 +66,18 @@ class Trie
     int accesos;
     int nodos;
 
+    /**
+     * @brief función auxiliar para actualizar la mejor prioridad de un nodo subiendo
+     * hasta la raiz
+     *
+     * @param nodo es el nodo cuya best_priority se actualizará
+     * @param terminal es un puntero al nodo terminal que reemplazará el puntero
+     * actual en best_terminal
+     * @param new_priority es la prioridad que reemplazará la actual en caso de
+     * ser mayor a la anterior
+     */
+    void update_priority_aux(Nodo *nodo, Nodo *terminal, int new_priority);
+
 public:
     /**
      * @brief constructor para la estructura
@@ -116,9 +128,17 @@ public:
      */
     void update_priority(Nodo *nodo);
 
+    /**
+     * @brief función para comparar árboles
+     *
+     * @param other es un nodo que representa la raíz de otro árbol
+     */
+    bool trieCompare(Nodo *other);
+
     // funciones para tests
     void tdescend();
     void tinsert();
+    void tupdate();
 };
 
 /**
