@@ -1,6 +1,6 @@
 #include "estructuras.hpp"
 
-Nodo *Trie::autocomplete(Nodo nodo)
+Nodo *Trie::autocomplete(Nodo *nodo)
 {
-    return nodo.best_terminal;
+    return nodo->best_terminal;
 }

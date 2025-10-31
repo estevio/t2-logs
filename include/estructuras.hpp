@@ -119,7 +119,7 @@ public:
      * @param nodo el nodo cuyo subárbol contiene el autocompletado
      * @return un puntero al mejor nodo terminal
      */
-    Nodo *autocomplete(Nodo nodo);
+    Nodo *autocomplete(Nodo *nodo);
 
     /**
      * @brief actualiza la prioridad de un nodo y sus padres
@@ -127,13 +127,6 @@ public:
      * @param nodo el nodo cuya prioridad debemos actualizar
      */
     void update_priority(Nodo *nodo);
-
-    /**
-     * @brief función para comparar árboles
-     *
-     * @param other es un nodo que representa la raíz de otro árbol
-     */
-    bool trieCompare(Nodo *other);
 
     // funciones para tests
     void tdescend();

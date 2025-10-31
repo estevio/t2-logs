@@ -16,7 +16,8 @@ void Trie::update_priority(Nodo *nodo)
         new_priority = accesos;
     // si es tipo frecuente
     else
-        new_priority = nodo->priority++;
+        new_priority = nodo->priority += 1;
+    nodo->priority = new_priority;
     update_priority_aux(nodo->parent, nodo, new_priority);
 }
 

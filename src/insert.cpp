@@ -55,8 +55,6 @@ void Trie::insert(string word)
             Nodo *insertarI = newNode();
             insertarI->parent = padre;
             padre->next[word[profundidad] - 'a'] = insertarI;
-            insertarI->best_terminal = padre->best_terminal;
-            insertarI->best_priority = padre->best_priority;
             // padre ahora será insertI
             padre = insertarI;
             // avanzar al sgte caracter
@@ -72,6 +70,12 @@ void Trie::insert(string word)
             padre->next[26] = hojaS;
         else
             padre->next[wordS[profundidad] - 'a'] = hojaS;
+        Nodo *update_best_ter = hojaS->parent;
+        while (update_best_ter->best_terminal == nullptr)
+        {
+            update_best_ter->best_terminal = hojaS;
+            update_best_ter = update_best_ter->parent;
+        }
     }
     // caso 2: simplemente agregamos la hoja (fácil)
     // creamos un nuevo nodo
