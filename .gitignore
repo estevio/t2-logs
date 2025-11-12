@@ -39,3 +39,8 @@
 
 # debug information files
 *.dwo
+
+wikipedia.txt
+random.txt
+random_with_distribution.txt
+words.txt

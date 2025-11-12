@@ -132,6 +132,28 @@ public:
     void tdescend();
     void tinsert();
     void tupdate();
+
+    bool getTipo() { return tipo_reciente; }
+
+    /**
+     * @brief getter para la cantidad de nodos
+     */
+    int getNodos() { return nodos; }
+    
+    /**
+     * @brief getter para la cantidad de accesos
+     */
+    int getAccesos() { return accesos; }
+    
+    /**
+     * @brief getter para la raíz
+     */
+    Nodo* getRaiz() { return raiz; }
+    
+    /**
+     * @brief incrementa los accesos (para tipo reciente)
+     */
+    void incrementarAccesos() { accesos++; }
 };
 
 /**

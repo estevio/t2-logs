@@ -5,6 +5,7 @@
 #include <iostream>
 
 using namespace std;
+
 /**
  * al insertar un nuevo nodo, debemos inicializar:
  * - parent con el padre
@@ -19,6 +20,10 @@ void Trie::insert(string word)
     transform(word.begin(), word.end(), word.begin(), ::tolower);
     // agregar el caracter $
     word.append("$");
+    
+    // Crear copia permanente en el heap para el nodo terminal
+    string* word_heap = new string(word);
+    
     //  desciende por el árbol parando cuando
     //  no exista el nodo hijo
     //  o bien hayamos procesado la palabra entera incluyendo el caracter terminal
@@ -39,7 +44,10 @@ void Trie::insert(string word)
     {
         // revisamos que la palabra no haya sido insertada
         if (*padre->str == word)
+        {
+            delete word_heap; // Liberar memoria no usada
             return;
+        }
         // si no, abrimos el camino
         // guardamos la hoja y su string para insertar al final
         Nodo *hojaS = padre;
@@ -48,13 +56,19 @@ void Trie::insert(string word)
         padre = hojaS->parent;
         profundidad--;
         // las 2 palabras nunca coinciden completamente, porque word no ha sido insertada
-        while (wordS[profundidad] == word[profundidad])
+        while (profundidad < wordS.length() && profundidad < word.length() && 
+               wordS[profundidad] == word[profundidad])
         {
             // insertar un nuevo nodo actualizando parent, next, best_terminal, best_priority
             // cout << "dentro de insertarI\nchar: " << word[profundidad] << endl;
             Nodo *insertarI = newNode();
             insertarI->parent = padre;
-            padre->next[word[profundidad] - 'a'] = insertarI;
+            
+            if (word[profundidad] == '$')
+                padre->next[26] = insertarI;
+            else
+                padre->next[word[profundidad] - 'a'] = insertarI;
+                
             // padre ahora será insertI
             padre = insertarI;
             // avanzar al sgte caracter
@@ -66,14 +80,19 @@ void Trie::insert(string word)
         hojaS->parent = padre;
         // agregamos el puntero a next
         // cout << wordS[profundidad] << endl;
-        if (wordS[profundidad] == '$')
-            padre->next[26] = hojaS;
-        else
-            padre->next[wordS[profundidad] - 'a'] = hojaS;
+        if (profundidad < wordS.length()) {
+            if (wordS[profundidad] == '$')
+                padre->next[26] = hojaS;
+            else
+                padre->next[wordS[profundidad] - 'a'] = hojaS;
+        }
+        
+        // Actualizar best_terminal hacia arriba
         Nodo *update_best_ter = hojaS->parent;
-        while (update_best_ter->best_terminal == nullptr)
+        while (update_best_ter != nullptr && update_best_ter->best_terminal == nullptr)
         {
             update_best_ter->best_terminal = hojaS;
+            update_best_ter->best_priority = hojaS->priority;
             update_best_ter = update_best_ter->parent;
         }
     }
@@ -81,16 +100,36 @@ void Trie::insert(string word)
     // creamos un nuevo nodo
     Nodo *insertar = newNode();
     insertar->parent = padre; // el padre del nuevo nodo es padre
-    insertar->str = &word;    // el nuevo nodo contiene el str word
-                              // colocamos el puntero a insertar en el arreglo next del padre
+    insertar->str = word_heap;    // el nuevo nodo contiene el str word (en heap)
+    insertar->priority = 0;
+    insertar->best_priority = 0;
+    insertar->best_terminal = insertar;
+    
+    // colocamos el puntero a insertar en el arreglo next del padre
     // cout << word[profundidad] << endl;
-    if (word[profundidad] == '$')
-        padre->next[26] = insertar;
-    else
-        padre->next[word[profundidad] - 'a'] = insertar;
-    if (padre->best_terminal == nullptr) // si el nodo no tenía hijos terminales
-        padre->best_terminal = insertar; // agregamos este nuevo nodo como terminal
-    // quizas esto ^^ se podría hacer con la cantidad de nodos (if nodos == 1)
+    if (profundidad < word.length()) {
+        if (word[profundidad] == '$')
+            padre->next[26] = insertar;
+        else
+            padre->next[word[profundidad] - 'a'] = insertar;
+    }
+    
+    // Actualizar best_terminal en la cadena de padres
+    if (padre->best_terminal == nullptr || padre->best_priority < insertar->priority) {
+        padre->best_terminal = insertar;
+        padre->best_priority = insertar->priority;
+    }
+    
+    // Propagrar hacia arriba
+    Nodo *current = padre->parent;
+    while (current != nullptr) {
+        if (current->best_terminal == nullptr || current->best_priority < insertar->priority) {
+            current->best_terminal = insertar;
+            current->best_priority = insertar->priority;
+        }
+        current = current->parent;
+    }
+    
     nodos++;
     // cout << "nodos: " << nodos << endl;
 }
