@@ -23,6 +23,7 @@ public:
     
     // Función auxiliar para simular escritura de una palabra
     int simularEscritura(const std::string& palabra);
+
 };
 
 #endif
